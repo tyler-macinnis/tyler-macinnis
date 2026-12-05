@@ -1,15 +1,18 @@
-name: Update README repos
+name: Update README cards
 
 on:
   schedule:
-    # Runs every Sunday at midnight UTC
-    - cron: "0 0 * * 0"
+    - cron: "0 6 * * *" # daily
   push:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: update-readme
+  cancel-in-progress: true
+
 jobs:
-  update-repos:
+  update:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -17,51 +20,88 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Rewrite repo pins in README
+      # The public github-readme-stats.vercel.app instance is shut down, so cards
+      # are rendered here and committed to profile/ instead.
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=tyler-macinnis&show_icons=true&theme=github_dark&hide_border=true&include_all_commits=true&count_private=true&rank_icon=github
+          path: profile/stats.svg
+          fail_on_error: true
+
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=tyler-macinnis&layout=compact&theme=github_dark&hide_border=true&langs_count=8
+          path: profile/top-langs.svg
+          fail_on_error: true
+
+      - name: Pick most recently pushed repos and rewrite README
+        id: repos
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
 
-            // Fetch up to 10 most-recently-pushed public non-fork repos
             const { data: repos } = await github.rest.repos.listForUser({
               username: 'tyler-macinnis',
               type: 'owner',
               sort: 'pushed',
               direction: 'desc',
-              per_page: 10,
+              per_page: 20,
             });
 
-            const public_repos = repos
+            const picked = repos
               .filter(r => !r.fork && !r.archived && r.name !== 'tyler-macinnis')
-              .slice(0, 6);
+              .slice(0, 6); // must match the number of pin steps below
 
-            const pins = public_repos.map(r => {
-              const encoded = encodeURIComponent(r.name);
-              return `[![${r.name}](https://github-readme-stats.vercel.app/api/pin/?username=tyler-macinnis&repo=${encoded}&theme=github_dark&hide_border=true)](${r.html_url})`;
-            }).join('\n');
+            picked.forEach((r, i) => core.setOutput(`repo${i}`, r.name));
+
+            const pins = picked.map((r, i) =>
+              `<a href="${r.html_url}"><img src="./profile/pin-${i}.svg" alt="${r.name} repository card" width="400" /></a>`
+            ).join('\n');
 
             const block = `<!-- REPOS_START -->\n<div align="center">\n\n${pins}\n\n</div>\n<!-- REPOS_END -->`;
 
             const readme = fs.readFileSync('README.md', 'utf8');
-            const updated = readme.replace(
-              /<!-- REPOS_START -->[\s\S]*?<!-- REPOS_END -->/,
-              block
-            );
+            fs.writeFileSync('README.md', readme.replace(/<!-- REPOS_START -->[\s\S]*?<!-- REPOS_END -->/, block));
 
-            if (updated !== readme) {
-              fs.writeFileSync('README.md', updated);
-              console.log('README updated with latest repos.');
-            } else {
-              console.log('No changes needed.');
-            }
+      - name: Clear old pin cards
+        run: rm -f profile/pin-*.svg
+
+      - name: Pin card 0
+        if: steps.repos.outputs.repo0
+        uses: stats-organization/github-readme-stats-action@v2
+        with: { card: pin, path: profile/pin-0.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo0 }}&theme=github_dark&hide_border=true" }
+      - name: Pin card 1
+        if: steps.repos.outputs.repo1
+        uses: stats-organization/github-readme-stats-action@v2
+        with: { card: pin, path: profile/pin-1.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo1 }}&theme=github_dark&hide_border=true" }
+      - name: Pin card 2
+        if: steps.repos.outputs.repo2
+        uses: stats-organization/github-readme-stats-action@v2
+        with: { card: pin, path: profile/pin-2.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo2 }}&theme=github_dark&hide_border=true" }
+      - name: Pin card 3
+        if: steps.repos.outputs.repo3
+        uses: stats-organization/github-readme-stats-action@v2
+        with: { card: pin, path: profile/pin-3.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo3 }}&theme=github_dark&hide_border=true" }
+      - name: Pin card 4
+        if: steps.repos.outputs.repo4
+        uses: stats-organization/github-readme-stats-action@v2
+        with: { card: pin, path: profile/pin-4.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo4 }}&theme=github_dark&hide_border=true" }
+      - name: Pin card 5
+        if: steps.repos.outputs.repo5
+        uses: stats-organization/github-readme-stats-action@v2
+        with: { card: pin, path: profile/pin-5.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo5 }}&theme=github_dark&hide_border=true" }
 
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git diff --quiet README.md || (
-            git add README.md &&
-            git commit -m "chore: auto-update pinned repos [skip ci]" &&
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A README.md profile
+          git diff --cached --quiet || (
+            git commit -m "chore: update README cards [skip ci]" &&
             git push
           )
