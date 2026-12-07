@@ -109,7 +109,7 @@
         y="0"
         class="header"
         data-testid="header"
-      >MinimalAppKiller</text>
+      >windows-batch-toolkit</text>
     </g>
       </g>
     
@@ -122,14 +122,14 @@
     
 
     <text class="description" x="25" y="-5"> 
-      <tspan dy="1.2em" x="25">Minimal App Killer</tspan>
+      <tspan dy="1.2em" x="25">Efficient .bat scripts to simplify everyday Windows tasks</tspan>
     </text>
 
     <g transform="translate(30, 45)">
       <g transform="translate(0, 0)">
     <g data-testid="primary-lang">
-      <circle data-testid="lang-color" cx="0" cy="-5" r="6" fill="#f34b7d" />
-      <text data-testid="lang-name" class="gray" x="15">C++</text>
+      <circle data-testid="lang-color" cx="0" cy="-5" r="6" fill="#C1F12E" />
+      <text data-testid="lang-name" class="gray" x="15">Batchfile</text>
     </g>
     </g>
     </g>
