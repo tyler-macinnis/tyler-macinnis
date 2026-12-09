@@ -35,6 +35,34 @@ tyler@macinnis — Embedded Software Engineer
 
 ---
 
+## `$ git log --graph --all`
+
+<div align="center">
+
+<img src="./profile/contrib-all.svg" alt="Running total of Tyler MacInnis GitHub contributions, all time" width="100%" />
+
+</div>
+
+<details>
+<summary><b>Last year</b></summary>
+<br />
+<img src="./profile/contrib-1y.svg" alt="Running total of GitHub contributions over the last year" width="100%" />
+</details>
+
+<details>
+<summary><b>Last 90 days</b></summary>
+<br />
+<img src="./profile/contrib-90d.svg" alt="Running total of GitHub contributions over the last 90 days" width="100%" />
+</details>
+
+<details>
+<summary><b>Last 30 days</b></summary>
+<br />
+<img src="./profile/contrib-30d.svg" alt="Running total of GitHub contributions over the last 30 days" width="100%" />
+</details>
+
+---
+
 ## `$ ls -la ./repos`
 
 <!-- REPOS_START -->
