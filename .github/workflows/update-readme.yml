@@ -38,6 +38,11 @@ jobs:
           path: profile/top-langs.svg
           fail_on_error: true
 
+      - name: Generate contribution graphs
+        run: node .github/scripts/contrib-graph.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Pick most recently pushed repos and rewrite README
         id: repos
         uses: actions/github-script@v8
