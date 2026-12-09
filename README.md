@@ -39,7 +39,9 @@ tyler@macinnis — Embedded Software Engineer
 
 <div align="center">
 
-<img src="./profile/contrib-all.svg" alt="Running total of Tyler MacInnis GitHub contributions, all time" width="100%" />
+<a href="https://tyler-macinnis.github.io/#contributions"><img src="./profile/contrib-all.svg" alt="Running total of Tyler MacInnis GitHub contributions, all time" width="100%" /></a>
+
+<sub>Click the graph for the interactive version.</sub>
 
 </div>
 

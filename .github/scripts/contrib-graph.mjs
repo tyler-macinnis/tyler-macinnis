@@ -104,6 +104,9 @@ ${xLabels}
 }
 
 const all = await fetchDays();
+// Compact daily feed for the interactive graph on tyler-macinnis.github.io. Days are consecutive, so only the start date is stored.
+all.forEach((d, i) => i && assert.equal(Date.parse(d.date) - Date.parse(all[i - 1].date), 864e5, `gap before ${d.date}`));
+writeFileSync('profile/contributions.json', JSON.stringify({ start: all[0].date, counts: all.map((d) => d.contributionCount) }) + '\n');
 for (const p of PERIODS) {
   const days = Number.isFinite(p.days) ? all.slice(-p.days) : all;
   writeFileSync(`profile/contrib-${p.file}.svg`, render(days, p.label));
