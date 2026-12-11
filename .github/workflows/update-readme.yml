@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Generate contribution graphs
+      - name: Fetch contribution data for the website
         run: node .github/scripts/contrib-graph.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
