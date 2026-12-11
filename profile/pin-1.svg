@@ -109,7 +109,7 @@
         y="0"
         class="header"
         data-testid="header"
-      >time-capsule</text>
+      >manual-assistant</text>
     </g>
       </g>
     
@@ -122,7 +122,7 @@
     
 
     <text class="description" x="25" y="-5"> 
-      <tspan dy="1.2em" x="25">Application to help you track important dates and</tspan><tspan dy="1.2em" x="25">milestones</tspan>
+      <tspan dy="1.2em" x="25">Answers questions from technical PDFs with page citations,</tspan><tspan dy="1.2em" x="25">or says it doesn&#39;t know. Local models via Ollama.</tspan>
     </text>
 
     <g transform="translate(30, 65)">
