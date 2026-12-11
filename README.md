@@ -18,23 +18,6 @@ tyler@macinnis — Embedded Software Engineer
 
 ---
 
-## `$ git stats --user tyler-macinnis`
-
-<div align="center">
-
-<a href="https://github.com/tyler-macinnis?tab=repositories"><img src="./profile/stats.svg" alt="Tyler MacInnis GitHub stats card" height="165" /></a>
-<a href="https://github.com/tyler-macinnis?tab=repositories"><img src="./profile/top-langs.svg" alt="Tyler MacInnis top languages across repositories" height="165" /></a>
-
-</div>
-
-<div align="center">
-
-<a href="https://github.com/tyler-macinnis"><img src="https://streak-stats.demolab.com?user=tyler-macinnis&theme=github-dark&hide_border=true&date_format=M%20j%5B%2C%20Y%5D" alt="GitHub commit streak stats" /></a>
-
-</div>
-
----
-
 ## `$ ls -la ./repos`
 
 <!-- REPOS_START -->
