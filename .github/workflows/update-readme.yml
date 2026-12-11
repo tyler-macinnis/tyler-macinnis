@@ -23,7 +23,7 @@ jobs:
       # The public github-readme-stats.vercel.app instance is shut down, so cards
       # are rendered here and committed to profile/ instead.
       - name: Generate stats card
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
           options: username=tyler-macinnis&show_icons=true&theme=github_dark&hide_border=true&include_all_commits=true&count_private=true&rank_icon=github
@@ -31,7 +31,7 @@ jobs:
           fail_on_error: true
 
       - name: Generate top languages card
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: top-langs
           options: username=tyler-macinnis&layout=compact&theme=github_dark&hide_border=true&langs_count=8
@@ -78,27 +78,27 @@ jobs:
 
       - name: Pin card 0
         if: steps.repos.outputs.repo0
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with: { card: pin, path: profile/pin-0.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo0 }}&theme=github_dark&hide_border=true" }
       - name: Pin card 1
         if: steps.repos.outputs.repo1
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with: { card: pin, path: profile/pin-1.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo1 }}&theme=github_dark&hide_border=true" }
       - name: Pin card 2
         if: steps.repos.outputs.repo2
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with: { card: pin, path: profile/pin-2.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo2 }}&theme=github_dark&hide_border=true" }
       - name: Pin card 3
         if: steps.repos.outputs.repo3
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with: { card: pin, path: profile/pin-3.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo3 }}&theme=github_dark&hide_border=true" }
       - name: Pin card 4
         if: steps.repos.outputs.repo4
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with: { card: pin, path: profile/pin-4.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo4 }}&theme=github_dark&hide_border=true" }
       - name: Pin card 5
         if: steps.repos.outputs.repo5
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with: { card: pin, path: profile/pin-5.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo5 }}&theme=github_dark&hide_border=true" }
 
       - name: Commit and push if changed
