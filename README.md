@@ -24,10 +24,11 @@ tyler@macinnis — Embedded Software Engineer
 <div align="center">
 
 <a href="https://github.com/tyler-macinnis/tyler-macinnis.github.io"><img src="./profile/pin-0.svg" alt="tyler-macinnis.github.io repository card" width="400" /></a>
-<a href="https://github.com/tyler-macinnis/manual-assistant"><img src="./profile/pin-1.svg" alt="manual-assistant repository card" width="400" /></a>
-<a href="https://github.com/tyler-macinnis/time-capsule"><img src="./profile/pin-2.svg" alt="time-capsule repository card" width="400" /></a>
+<a href="https://github.com/tyler-macinnis/time-capsule"><img src="./profile/pin-1.svg" alt="time-capsule repository card" width="400" /></a>
+<a href="https://github.com/tyler-macinnis/uses"><img src="./profile/pin-2.svg" alt="uses repository card" width="400" /></a>
 <a href="https://github.com/tyler-macinnis/MinimalAppKiller"><img src="./profile/pin-3.svg" alt="MinimalAppKiller repository card" width="400" /></a>
-<a href="https://github.com/tyler-macinnis/windows-batch-toolkit"><img src="./profile/pin-4.svg" alt="windows-batch-toolkit repository card" width="400" /></a>
+<a href="https://github.com/tyler-macinnis/manual-assistant"><img src="./profile/pin-4.svg" alt="manual-assistant repository card" width="400" /></a>
+<a href="https://github.com/tyler-macinnis/windows-batch-toolkit"><img src="./profile/pin-5.svg" alt="windows-batch-toolkit repository card" width="400" /></a>
 
 </div>
 <!-- REPOS_END -->
