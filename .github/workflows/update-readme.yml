@@ -25,72 +25,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Pick most recently pushed repos and rewrite README
-        id: repos
-        uses: actions/github-script@v8
-        with:
-          script: |
-            const fs = require('fs');
-
-            const { data: repos } = await github.rest.repos.listForUser({
-              username: 'tyler-macinnis',
-              type: 'owner',
-              sort: 'pushed',
-              direction: 'desc',
-              per_page: 20,
-            });
-
-            const picked = repos
-              .filter(r => !r.fork && !r.archived && r.name !== 'tyler-macinnis')
-              .slice(0, 6); // must match the number of pin steps below
-
-            picked.forEach((r, i) => core.setOutput(`repo${i}`, r.name));
-
-            const pins = picked.map((r, i) =>
-              `<a href="${r.html_url}"><img src="./profile/pin-${i}.svg" alt="${r.name} repository card" width="400" /></a>`
-            ).join('\n');
-
-            const block = `<!-- REPOS_START -->\n<div align="center">\n\n${pins}\n\n</div>\n<!-- REPOS_END -->`;
-
-            const readme = fs.readFileSync('README.md', 'utf8');
-            fs.writeFileSync('README.md', readme.replace(/<!-- REPOS_START -->[\s\S]*?<!-- REPOS_END -->/, block));
-
-      # The public github-readme-stats.vercel.app instance is shut down, so cards
-      # are rendered here and committed to profile/ instead.
-      - name: Clear old pin cards
-        run: rm -f profile/pin-*.svg
-
-      - name: Pin card 0
-        if: steps.repos.outputs.repo0
-        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
-        with: { card: pin, path: profile/pin-0.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo0 }}&theme=github_dark&hide_border=true" }
-      - name: Pin card 1
-        if: steps.repos.outputs.repo1
-        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
-        with: { card: pin, path: profile/pin-1.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo1 }}&theme=github_dark&hide_border=true" }
-      - name: Pin card 2
-        if: steps.repos.outputs.repo2
-        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
-        with: { card: pin, path: profile/pin-2.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo2 }}&theme=github_dark&hide_border=true" }
-      - name: Pin card 3
-        if: steps.repos.outputs.repo3
-        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
-        with: { card: pin, path: profile/pin-3.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo3 }}&theme=github_dark&hide_border=true" }
-      - name: Pin card 4
-        if: steps.repos.outputs.repo4
-        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
-        with: { card: pin, path: profile/pin-4.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo4 }}&theme=github_dark&hide_border=true" }
-      - name: Pin card 5
-        if: steps.repos.outputs.repo5
-        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
-        with: { card: pin, path: profile/pin-5.svg, fail_on_error: true, options: "username=tyler-macinnis&repo=${{ steps.repos.outputs.repo5 }}&theme=github_dark&hide_border=true" }
-
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A README.md profile
+          git add -A profile
           git diff --cached --quiet || (
-            git commit -m "chore: update README cards [skip ci]" &&
+            git commit -m "chore: update contribution data [skip ci]" &&
             git push
           )
